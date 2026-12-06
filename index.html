@@ -3,62 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gerador de Orçamentos - v1.0.5 - Powered by Tiago®</title>
+<title>Gerador de Orçamentos - v1.2.0 - Powered by Tiago®</title>
 <style>
-:root{--border:#d9dee5;--bg:#f5f7fa;--text:#20252b;--muted:#66707a;--primary:#1f2937}
+
+:root{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --surface-soft:#f8fafc;
+  --border:#e5eaf1;
+  --border-strong:#d5dde8;
+  --text:#172337;
+  --muted:#718096;
+  --primary:#173b57;
+  --primary-hover:#102e45;
+  --accent:#147d83;
+  --accent-soft:#e8f5f4;
+  --danger:#b42332;
+  --danger-soft:#fff0f1;
+  --shadow:0 8px 28px rgba(24,45,68,.055);
+  --shadow-hover:0 12px 32px rgba(24,45,68,.09);
+  --radius:18px;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
-.container{max-width:1100px;margin:30px auto;padding:0 18px 40px}
-h1{margin:0 0 6px}h2{margin:0 0 14px;font-size:20px}h3{margin-top:0}
-.subtitle{color:var(--muted);margin:0 0 22px}
-.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:block;font-weight:600;margin-bottom:6px}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(20,125,131,.055),transparent 34rem),
+    var(--bg);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:1180px;margin:0 auto;padding:34px 26px 56px}
+.app-header{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.brand-mark{
+  width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;
+  border-radius:15px;background:linear-gradient(145deg,#1c526c,#147d83);
+  color:#fff;font-weight:800;font-size:15px;letter-spacing:-.06em;
+  box-shadow:0 7px 18px rgba(20,95,112,.2)
+}
+.header-copy{min-width:0;flex:1}
+.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--accent);margin-bottom:2px}
+h1{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.045em;margin:0 0 4px;font-weight:750}
+h2{font-size:18px;letter-spacing:-.025em;margin:0 0 14px;font-weight:700}
+h3{font-size:15px;letter-spacing:-.015em;margin:0 0 6px;font-weight:700}
+.subtitle{color:var(--muted);margin:0;font-size:13px}
+.version-tag{align-self:flex-start;border:1px solid var(--border);background:rgba(255,255,255,.8);color:var(--muted);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.tabs{
+  display:flex;gap:7px;margin:0 0 20px;padding:5px;width:max-content;max-width:100%;
+  background:#e9eef4;border:1px solid #e3e9f0;border-radius:13px
+}
+.tab-button{
+  background:transparent;color:#64748b;border-radius:9px;padding:10px 19px;
+  font-size:13px;font-weight:700;transition:background .18s,color .18s,box-shadow .18s
+}
+.tab-button:hover{color:var(--primary);background:rgba(255,255,255,.6)}
+.tab-button.active{background:#fff;color:var(--primary);box-shadow:0 2px 7px rgba(24,45,68,.09)}
+.tab-content{display:none}.tab-content.active{display:block}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:23px 24px;margin-bottom:17px;box-shadow:var(--shadow)
+}
+.card h2{display:flex;align-items:center;gap:9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+label{display:block;font-weight:650;margin-bottom:7px;color:#34445a;font-size:12px}
 input,button,textarea{font:inherit}
-input[type=text],input[type=number],textarea{width:100%;border:1px solid #cbd2d9;border-radius:7px;padding:10px}
-textarea{min-height:220px;resize:vertical;font-family:Consolas,monospace;line-height:1.45}
-.table{width:100%;border-collapse:collapse}
-.table th,.table td{padding:10px 8px;border-bottom:1px solid #e8ebef;text-align:left;vertical-align:middle}
-.table th{font-size:13px;color:var(--muted)}
+input[type=text],input[type=number],textarea{
+  width:100%;border:1px solid var(--border-strong);border-radius:10px;
+  padding:11px 13px;background:#fff;color:var(--text);outline:none;
+  transition:border-color .16s,box-shadow .16s,background .16s
+}
+input::placeholder,textarea::placeholder{color:#a2adbb}
+input[type=text]:focus,input[type=number]:focus,textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(20,125,131,.12)
+}
+textarea{min-height:220px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.55}
+.output{white-space:pre-wrap;background:var(--surface-soft);border-color:var(--border)}
+.table{width:100%;border-collapse:separate;border-spacing:0}
+.table th,.table td{padding:12px 10px;border-bottom:1px solid #edf1f5;text-align:left;vertical-align:middle}
+.table th{font-size:11px;letter-spacing:.055em;text-transform:uppercase;color:#8190a2;font-weight:750;background:#fbfcfe}
+.table thead th:first-child{border-radius:9px 0 0 0}
+.table thead th:last-child{border-radius:0 9px 0 0}
+.table tbody tr:last-child td{border-bottom:0}
+.table tbody tr:hover{background:#fbfdff}
 .price{text-align:right!important;white-space:nowrap}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button{
+  border:1px solid transparent;border-radius:10px;padding:10px 15px;cursor:pointer;
+  font-weight:700;font-size:12px;letter-spacing:.005em;
+  transition:transform .15s,background .15s,border-color .15s,box-shadow .15s
+}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(0)}
+button:focus-visible{outline:3px solid rgba(20,125,131,.22);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
-.primary{background:var(--primary);color:#fff}.secondary{background:#e8edf2;color:#20252b}.danger{background:#fee2e2;color:#991b1b}.tiny{padding:7px 10px;font-size:13px}
-.total-row{font-weight:700;font-size:17px}.small{font-size:13px;color:var(--muted)}
-.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--border)}
-.tab-button{background:#e8edf2;color:var(--text);border-radius:8px 8px 0 0;padding:12px 20px}
-.tab-button.active{background:var(--primary);color:#fff}.tab-content{display:none}.tab-content.active{display:block}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.admin-list{display:flex;flex-direction:column;gap:8px}
-.admin-item{display:grid;grid-template-columns:1fr 120px 38px;gap:8px;align-items:center}.admin-item input{padding:8px}
-.output{white-space:pre-wrap;background:#f8fafc}.file-button{display:inline-flex;align-items:center;cursor:pointer;margin:0}.file-button input{display:none}
-.empty{padding:18px 8px;color:var(--muted);text-align:center}
-.item-name-input{min-width:120px}.item-price-input{max-width:145px;text-align:right}
-.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
-.modal-backdrop.open{display:flex}.modal{background:white;border-radius:14px;width:min(650px,100%);max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.modal-head{padding:20px 20px 12px;border-bottom:1px solid var(--border)}.modal-body{padding:14px 20px;overflow:auto}
-.modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end}
-.search-input{font-size:16px;margin-top:8px}
-.catalog-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf0f3}
-.catalog-row:last-child{border-bottom:0}.catalog-name{font-weight:600;overflow-wrap:anywhere}.catalog-meta{color:var(--muted);font-size:13px;margin-top:4px}
-@media(max-width:750px){.grid,.admin-grid{grid-template-columns:1fr}.admin-item{grid-template-columns:1fr 95px 38px}.table th,.table td{padding:8px 5px}.tabs .tab-button{flex:1;padding:11px 8px}.modal{max-height:90vh}.mobile-stack{display:flex;flex-direction:column;align-items:flex-start;gap:5px}}
+.primary{background:var(--primary);color:#fff;box-shadow:0 3px 8px rgba(23,59,87,.12)}
+.primary:hover:not(:disabled){background:var(--primary-hover);box-shadow:0 5px 12px rgba(23,59,87,.18)}
+.secondary{background:#f1f5f9;color:#405168;border-color:#e5eaf0}
+.secondary:hover:not(:disabled){background:#e8eef4;border-color:#d7e0e9}
+.danger{background:var(--danger-soft);color:var(--danger);border-color:#f8dadd}
+.danger:hover:not(:disabled){background:#ffe4e6}
+.tiny{padding:7px 10px;font-size:11px;border-radius:8px}
+.total-row{font-weight:750;font-size:15px;background:#f8fafc}
+.total-row td{border-top:1px solid var(--border-strong)!important}
+.small{font-size:12px;color:var(--muted)}
+.tabs .tab-button,.subtabs button{white-space:nowrap}
+.subtabs{
+  display:flex;gap:5px;flex-wrap:wrap;margin:0 0 22px;padding:5px;
+  border:1px solid var(--border);border-radius:12px;background:#f7f9fc
+}
+.subtab-button{
+  background:transparent;color:#718096;border:1px solid transparent;
+  border-radius:8px;padding:9px 15px;font-size:12px;font-weight:700
+}
+.subtab-button:hover{background:#edf2f7;color:var(--primary)}
+.subtab-button.active{background:#fff;color:var(--accent);border-color:#e2e9ef;box-shadow:0 2px 6px rgba(24,45,68,.06)}
+.subtab-content{display:none}.subtab-content.active{display:block}
+.admin-help{margin:0 0 16px;color:var(--muted);font-size:12px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.admin-list{display:flex;flex-direction:column;gap:8px}
+.admin-item{
+  display:grid;grid-template-columns:minmax(0,1fr) 140px 38px;gap:9px;align-items:center;
+  padding:7px;background:#fbfcfe;border:1px solid #edf1f5;border-radius:11px
+}
+.admin-item input{padding:9px 11px;border-color:transparent;background:transparent}
+.admin-item input:focus{background:#fff;border-color:var(--accent)}
+.admin-item button{width:36px;height:36px;padding:0;font-size:17px}
+.output{white-space:pre-wrap;background:#f8fafc}
+.file-button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0}
+.file-button input{display:none}
+.config-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.config-actions>button,.config-actions>.file-button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+  padding:10px 15px;margin:0;font-size:12px;line-height:1.3;font-weight:700;text-align:center;white-space:normal
+}
+.empty{padding:22px 10px!important;color:var(--muted);text-align:center;background:#fbfcfe;border-radius:10px}
+.item-name-input{min-width:120px}
+.item-price-input{max-width:145px;text-align:right}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(13,29,45,.58);backdrop-filter:blur(5px);
+  display:none;align-items:center;justify-content:center;padding:18px;z-index:10
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:#fff;border:1px solid rgba(255,255,255,.65);border-radius:18px;
+  width:min(650px,100%);max-height:85vh;display:flex;flex-direction:column;
+  box-shadow:0 24px 80px rgba(8,25,42,.28);overflow:hidden
+}
+.modal-head{padding:21px 23px 14px;border-bottom:1px solid var(--border);background:#fcfdff}
+.modal-body{padding:17px 23px;overflow:auto}
+.modal-foot{padding:15px 23px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:#fcfdff}
+.search-input{font-size:15px;margin-top:9px}
+.catalog-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:13px 4px;border-bottom:1px solid #edf1f5}
+.catalog-row:last-child{border-bottom:0}
+.catalog-name{font-weight:650;overflow-wrap:anywhere;color:#27384d}
+.catalog-meta{color:var(--muted);font-size:12px;margin-top:4px}
+#copyStatus{margin-bottom:0;color:var(--accent);font-weight:650}
+@media(max-width:750px){
+  .container{padding:22px 14px 38px}
+  .app-header{gap:11px;margin-bottom:22px}
+  .brand-mark{width:42px;height:42px;flex-basis:42px;border-radius:13px}
+  .version-tag{font-size:10px;padding:5px 8px}
+  .grid,.admin-grid{grid-template-columns:1fr}
+  .card{padding:18px 15px;border-radius:15px}
+  .admin-item{grid-template-columns:minmax(0,1fr) 100px 36px;gap:5px}
+  .admin-item input{min-width:0;padding:8px}
+  .table th,.table td{padding:9px 6px}
+  .tabs{width:100%}
+  .tabs .tab-button{flex:1;padding:10px 8px}
+  .subtabs{gap:3px}
+  .subtab-button{flex:1;padding:9px 7px;font-size:11px}
+  .modal{max-height:90vh;border-radius:15px}
+  .modal-head,.modal-body{padding-left:17px;padding-right:17px}
+  .modal-foot{padding:13px 17px}
+  .mobile-stack{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+  .config-actions>*{flex:1 1 100%}
+}
+@media(max-width:420px){
+  .app-header{align-items:flex-start}
+  .version-tag{display:none}
+  .actions button{max-width:100%}
+  .table{font-size:12px}
+  .item-name-input{min-width:95px}
+  .item-price-input{max-width:105px}
+}
+
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>Gerador de Orçamentos</h1>
-  <p class="subtitle">Adicione somente os serviços e as peças utilizados neste orçamento.</p>
-  <div class="tabs">
+  <header class="app-header">
+    <div class="brand-mark" aria-hidden="true">GO</div>
+    <div class="header-copy">
+      <div class="eyebrow">GESTÃO AUTOMOTIVA</div>
+      <h1>Gerador de Orçamentos</h1>
+      <p class="subtitle">Adicione somente os serviços e produtos utilizados neste orçamento.</p>
+    </div>
+    <span class="version-tag">VERSÃO 1.2.0</span>
+  </header>
+  <div class="tabs" id="mainTabs">
     <button class="tab-button active" onclick="showTab('orcamento',this)">Novo orçamento</button>
     <button class="tab-button" onclick="showTab('cadastro',this)">Cadastro</button>
   </div>
 
-  <section id="orcamento" class="tab-content active">
+  <section id="orcamento" class="tab-content main-tab-content active">
     <div class="card">
       <h2>Dados do veículo</h2>
       <div class="grid">
-        <div><label for="placa">Placa</label><input id="placa" type="text" placeholder="Ex.: RHX8B92" autocomplete="off"></div>
-        <div><label for="km">KM atual</label><input id="km" type="number" placeholder="Ex.: 59708" min="0"></div>
+        <div><label for="placa">Placa <span class="small">(obrigatório)</span></label><input id="placa" type="text" placeholder="Ex.: RHX8B92" autocomplete="off" required aria-required="true"></div>
+        <div><label for="km">KM atual <span class="small">(obrigatório)</span></label><input id="km" type="number" placeholder="Ex.: 59708" min="0" required aria-required="true"></div>
       </div>
     </div>
 
@@ -76,14 +232,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
     <div class="card">
       <div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h2 style="margin:0">Peças deste orçamento</h2>
-        <button class="primary" onclick="openPicker('part')">+ Adicionar peça</button>
+        <h2 style="margin:0">Produtos deste orçamento</h2>
+        <button class="primary" onclick="openPicker('part')">+ Adicionar produto</button>
       </div>
-      <p class="small">O preço das peças é informado para cada orçamento. Você pode editar o nome ou o valor de qualquer item incluído.</p>
+      <p class="small">O preço dos produtos é informado para cada orçamento. Você pode editar o nome ou o valor de qualquer item incluído.</p>
       <table class="table">
-        <thead><tr><th>Peça</th><th class="price">Preço</th><th>Ações</th></tr></thead>
+        <thead><tr><th>Produto</th><th class="price">Preço</th><th>Ações</th></tr></thead>
         <tbody id="selectedParts"></tbody>
-        <tfoot><tr class="total-row"><td>Peças</td><td id="partTotal" class="price">R$ 0,00</td><td></td></tr></tfoot>
+        <tfoot><tr class="total-row"><td>Produtos</td><td id="partTotal" class="price">R$ 0,00</td><td></td></tr></tfoot>
       </table>
     </div>
 
@@ -98,29 +254,69 @@ button:disabled{opacity:.45;cursor:not-allowed}
     </div>
   </section>
 
-  <section id="cadastro" class="tab-content">
+  <section id="cadastro" class="tab-content main-tab-content">
     <div class="card">
-      <h2>Cadastro de serviços e peças</h2>
-      <p class="small">Edite aqui o catálogo completo. As alterações são salvas automaticamente neste navegador. Os itens deste orçamento são uma lista separada do cadastro.</p>
-      <div class="admin-grid">
-        <div>
-          <h3>Serviços — preço fixo</h3>
-          <div id="adminServices" class="admin-list"></div>
-          <button class="secondary" onclick="addService()" style="margin-top:10px">+ Adicionar serviço ao cadastro</button>
-        </div>
-        <div>
-          <h3>Peças — preço por orçamento</h3>
-          <div id="adminParts" class="admin-list"></div>
-          <button class="secondary" onclick="addPart()" style="margin-top:10px">+ Adicionar peça ao cadastro</button>
-        </div>
+      <h2>Gerenciar cadastro</h2>
+      <p class="small">Organize seus serviços e produtos. As alterações são salvas automaticamente neste navegador.</p>
+      <div class="subtabs" id="cadastroTabs" role="tablist" aria-label="Seções do cadastro">
+        <button class="subtab-button active" onclick="showCadastroTab('servicos',this)">Serviços</button>
+        <button class="subtab-button" onclick="showCadastroTab('produtos',this)">Produtos</button>
+        <button class="subtab-button" onclick="showCadastroTab('configuracoes',this)">Configurações</button>
       </div>
-      <div class="actions" style="margin-top:22px">
-        <button class="secondary" onclick="exportConfig()">Exportar configuração</button>
-        <label class="secondary file-button">Importar configuração<input id="importFile" type="file" accept=".json" onchange="importConfig(event)"></label>
-        <button class="danger" onclick="restoreDefaults()">Restaurar cadastro original</button>
-      </div>
+      <section id="cadastro-servicos" class="subtab-content active">
+        <h3>Serviços — preço fixo</h3>
+        <p class="admin-help">Cadastre e edite os serviços oferecidos. A lista é exibida em ordem alfabética.</p>
+        <div class="actions" style="margin:0 0 14px">
+          <button class="primary" onclick="addService()">+ Adicionar serviço</button>
+        </div>
+        <div id="adminServices" class="admin-list"></div>
+      </section>
+      <section id="cadastro-produtos" class="subtab-content">
+        <h3>Produtos — preço por orçamento</h3>
+        <p class="admin-help">Cadastre e edite os produtos utilizados. A lista é exibida em ordem alfabética.</p>
+        <div class="actions" style="margin:0 0 14px">
+          <button class="primary" onclick="addPart()">+ Adicionar produto</button>
+        </div>
+        <div id="adminParts" class="admin-list"></div>
+      </section>
+      <section id="cadastro-configuracoes" class="subtab-content">
+        <h3>Configurações do cadastro</h3>
+        <p class="admin-help">Faça uma cópia de segurança, importe um cadastro existente ou restaure a lista original.</p>
+        <div class="config-actions">
+          <button class="secondary" onclick="exportConfig()">Exportar configuração</button>
+          <label class="secondary file-button">Importar configuração<input id="importFile" type="file" accept=".json" onchange="importConfig(event)"></label>
+          <button class="danger" onclick="restoreDefaults()">Restaurar cadastro original</button>
+        </div>
+        <p class="small" style="margin-top:14px">Os dados ficam armazenados localmente no navegador utilizado. Exporte a configuração periodicamente para manter uma cópia de segurança.</p>
+      </section>
     </div>
   </section>
+</div>
+
+<div id="catalogFormBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catalogFormTitle" onclick="catalogFormBackdropClose(event)">
+  <form class="modal" onsubmit="saveCatalogItem(event)">
+    <div class="modal-head">
+      <div class="actions" style="align-items:center;justify-content:space-between">
+        <h2 id="catalogFormTitle" style="margin:0">Novo cadastro</h2>
+        <button type="button" class="secondary tiny" onclick="closeCatalogForm()">Fechar</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:14px">
+        <label id="catalogNameLabel" for="catalogNameInput">Nome</label>
+        <input id="catalogNameInput" type="text" required maxlength="120" placeholder="Digite o nome" autocomplete="off">
+      </div>
+      <div id="catalogPriceField">
+        <label for="catalogPriceInput">Preço fixo do serviço (R$)</label>
+        <input id="catalogPriceInput" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" oninput="formatPriceField(this)">
+        <p class="small">Informe o valor cobrado pelo serviço. Você poderá ajustá-lo em cada orçamento.</p>
+      </div>
+    </div>
+    <div class="modal-foot" style="gap:8px">
+      <button type="button" class="secondary" onclick="closeCatalogForm()">Cancelar</button>
+      <button type="submit" class="primary">Salvar cadastro</button>
+    </div>
+  </form>
 </div>
 
 <div id="pickerBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" onclick="backdropClose(event)">
@@ -140,83 +336,92 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <script>
 const DEFAULT_SERVICES = [
-  ["Alinhamento/Balanceamento", 80.00],
-  ["Alinhamento/Balanceamento", 130.00],
-  ["Cabeçote e Motor", 6500.00],
-  ["Carga de Gas", 120.00],
-  ["Desmontagem e Montagem de Cabeçote", 3000.00],
-  ["Diagnostico", 313.00],
-  ["Instalação de carter", 110.00],
-  ["Instalação de protetor de carter", 110.00],
-  ["Instalação do Protetor de Carter", 110.00],
-  ["Limpeza da Caixa Evaporadora", 80.40],
-  ["Limpeza de Freios", 110.00],
-  ["Limpeza de Lonas", 110.00],
-  ["Limpeza do Corpo Aceleração", 120.00],
-  ["Limpeza do Teto", 120.00],
-  ["Montagem de Motor e Retifica", 6500.00],
-  ["Novo Serviço", 0.00],
-  ["Programação Direção", 350.00],
-  ["Revisão", 92.00],
-  ["Substituiçao do Recipiente", 313.00],
-  ["Substituição da Bateria", 50.00],
-  ["Substituição da Palheta", 40.00],
-  ["Substituição da Pastilha", 156.00],
-  ["Substituição de Bieletas", 250.00],
-  ["Substituição de Disco", 156.00],
-  ["Substituição de Filtro de Polen", 56.90],
-  ["Substituição de Valvula", 313.00],
-  ["Substituição de Velas", 250.00],
-  ["Substituição do Aditivo", 110.00],
-  ["Substituição do Batente Superior", 420.00],
-  ["Substituição do Batente Superior", 420.00],
-  ["Substituição do Batente", 420.00],
-  ["Substituição do Cabeçote", 6500.00],
-  ["Substituição do Semi-Eixo", 500.00],
-  ["Troca da Articulação da Barra", 125.00],
-  ["Troca da Bomba", 350.00],
-  ["Troca da Caixa", 400.00],
-  ["Troca da Coluna de Direção", 400.00],
-  ["Troca da Correia de Acessorios", 156.00],
-  ["Troca da Correia", 156.00],
-  ["Troca da Embreagem", 939.00],
-  ["Troca da Lampada", 40.00],
-  ["Troca da Lanterna", 313.00],
-  ["Troca da Maçaneta", 156.00],
-  ["Troca da Mangueira", 313.00],
-  ["Troca da Mola", 156.00],
-  ["Troca da Sapata de Freio", 375.00],
-  ["Troca de Molas", 850.00],
-  ["Troca de Palhetas", 40.00],
-  ["Troca de Pastilha e Disco", 200.00],
-  ["Troca de Pastilhas de Freio", 156.00],
-  ["Troca de Pastilhas", 110.00],
-  ["Troca de Sensor", 156.00],
-  ["Troca do Amortecedor", 350.00],
-  ["Troca do Carter", 156.00],
-  ["Troca do Catalizador", 406.00],
-  ["Troca do Cilindro de Freio", 375.00],
-  ["Troca do Cilindro do Atuador", 970.00],
-  ["Troca do Condensador", 782.00],
-  ["Troca do Defletor", 500.00],
-  ["Troca do Elemento Filtrante", 62.00],
-  ["Troca do Elemento", 62.00],
-  ["Troca do Farol", 350.00],
-  ["Troca do Filtro de Combustivel", 62.00],
-  ["Troca do Fluido", 110.00],
-  ["Troca do Fluído de Freio", 110.00],
+  ["Alinhamento/Balanceamento", 80.0],
+  ["Alinhamento/Balanceamento", 130.0],
+  ["Cabeçote do Motor", 3000.0],
+  ["Carga de Gas", 120.0],
+  ["Desmontagem e Montagem de Cabeçote", 3000.0],
+  ["Diagnostico", 313.0],
+  ["Instalação de carter", 110.0],
+  ["Instalação de protetor de carter", 110.0],
+  ["Instalação do Protetor de Carter", 110.0],
+  ["Limpeza da Caixa Evaporadora", 80.4],
+  ["Limpeza de Freios", 110.0],
+  ["Limpeza de Lonas", 110.0],
+  ["Limpeza do Corpo Aceleração", 120.0],
+  ["Limpeza do Teto", 120.0],
+  ["Montagem de Motor e Retifica", 6500.0],
+  ["Revisão", 92.0],
+  ["Substituiçao do Recipiente", 313.0],
+  ["Substituição da Bateria", 50.0],
+  ["Substituição da Palheta", 40.0],
+  ["Substituição da Pastilha", 156.0],
+  ["Substituição de Bieletas", 250.0],
+  ["Substituição de Disco", 156.0],
+  ["Substituição de Filtro de Polen", 56.9],
+  ["Substituição de Valvula", 313.0],
+  ["Substituição de Velas", 250.0],
+  ["Substituição do Aditivo", 110.0],
+  ["Substituição do Batente Superior", 420.0],
+  ["Substituição do Batente Superior", 420.0],
+  ["Substituição do Batente", 420.0],
+  ["Substituição do Cabeçote", 6500.0],
+  ["Substituição do Semi-Eixo", 500.0],
+  ["Troca da Articulação da Barra", 125.0],
+  ["Troca da Bomba", 350.0],
+  ["Troca da Caixa", 400.0],
+  ["Troca da Coluna de Direção", 400.0],
+  ["Troca da Correia de Acessorios", 156.0],
+  ["Troca da Correia", 156.0],
+  ["Troca da Embreagem", 939.0],
+  ["Troca da Lampada", 40.0],
+  ["Troca da Lanterna", 313.0],
+  ["Troca da Maçaneta", 156.0],
+  ["Troca da Mangueira", 313.0],
+  ["Troca da Mola", 156.0],
+  ["Troca da Sapata de Freio", 375.0],
+  ["Troca de Molas", 850.0],
+  ["Troca de Palhetas", 40.0],
+  ["Troca de Pastilha e Disco", 200.0],
+  ["Troca de Pastilhas de Freio", 156.0],
+  ["Troca de Pastilhas", 110.0],
+  ["Troca de Sensor", 156.0],
+  ["Troca do Amortecedor", 350.0],
+  ["Troca do Carter", 156.0],
+  ["Troca do Catalizador", 406.0],
+  ["Troca do Cilindro de Freio", 375.0],
+  ["Troca do Cilindro do Atuador", 970.0],
+  ["Troca do Condensador", 782.0],
+  ["Troca do Defletor", 500.0],
+  ["Troca do Elemento Filtrante", 62.0],
+  ["Troca do Elemento", 62.0],
+  ["Troca do Farol", 350.0],
+  ["Troca do Filtro de Combustivel", 62.0],
+  ["Troca do Fluido", 110.0],
+  ["Troca do Fluído de Freio", 110.0],
   ["Troca do Forro", 125.46],
-  ["Troca do Kit de Embreagem:", 1158.10],
-  ["Troca do Modulo", 350.00],
-  ["Troca do Motor de Arranque", 532.10],
-  ["Troca do Protetor de Calor", 313.00],
-  ["Troca do Protetor de Carter", 110.00],
-  ["Troca do Reservatorio", 281.00],
-  ["Troca do Sensor de Pneu", 125.00],
-  ["Troca do Tambor", 250.00],
-  ["Troca do Tensor", 500.00],
-  ["Troca do Turbo Compressor", 688.60],
-  ["Troca do Volante", 939.00]
+  ["Troca do Kit de Embreagem:", 1158.1],
+  ["Troca do Modulo", 350.0],
+  ["Troca do Motor de Arranque", 532.1],
+  ["Troca do Protetor de Calor", 313.0],
+  ["Troca do Protetor de Carter", 110.0],
+  ["Troca do Reservatorio", 281.0],
+  ["Troca do Sensor de Pneu", 125.0],
+  ["Troca do Tambor", 250.0],
+  ["Troca do Tensor", 500.0],
+  ["Troca do Turbo Compressor", 688.6],
+  ["Troca do Volante", 939.0],
+  ["Programação Direção", 350.0],
+  ["Sensor de informação Combust.", 125.0],
+  ["Clinica de serviços", 80.0],
+  ["M.O Vedador", 0.0],
+  ["Troca Kit Correia ", 1220.0],
+  ["Serviço de solda", 200.14],
+  ["Troca Bomba de Vacuo", 0.0],
+  ["Substituição Cabo de freio tras.", 650.0],
+  ["Sensor de Temperatura", 350.0],
+  ["Substituição Sensor de Veloc.", 80.0],
+  ["Substituição Embreagem e Caixa", 1500.0]
 ];
 const DEFAULT_PARTS = [
   "Absorber",
@@ -224,16 +429,12 @@ const DEFAULT_PARTS = [
   "Aditivo do Radiador",
   "ADS60DD",
   "Agua Desmineralizada",
-  "Amortecedor Dianteiro",
+  "Amortecedor Dianteiro LD",
   "Amortecedor Traseiro",
   "Anel do Bujão",
   "Anel do Vedador da Polia",
-  "Anel Vedador Rolamento",
   "Articulação da Barra",
   "Balancim",
-  "Batente Amortecedor",
-  "Batente Amortecedor Tras. LD",
-  "Batente Amortecedor Tras. LE",
   "Bateria",
   "Bateria 72AH",
   "Bieleta LD",
@@ -255,7 +456,6 @@ const DEFAULT_PARTS = [
   "Cilindro do Pedal",
   "Cilindro Mestre",
   "Coifa Kit Junta",
-  "Coifa Amortecedor",
   "Cola Seladora",
   "Coluna de Direção",
   "Comando de Válvula Admissão",
@@ -279,7 +479,6 @@ const DEFAULT_PARTS = [
   "Disco de Freio Dianteiro",
   "Disco de Freio Traseiro",
   "Elemento Filtrante",
-  "Eixo da Coluna de Direção",
   "Engrenagem do Comando de Válvula",
   "Escora da Valvula",
   "Farol",
@@ -381,38 +580,108 @@ const DEFAULT_PARTS = [
   "Vedador de Valvula",
   "Velas",
   "Velas de Ignição",
-  "Volante"
+  "Volante",
+  "Amortecedor Dianteiro LE",
+  "Batente Amortecedor Tras. LE",
+  "Batente Amortecedor",
+  "Batente Amortecedor Tras. LD",
+  "Coifa Amortecedor",
+  "Eixo da Coluna de Direção",
+  "Coxim Amortecedor Diant.",
+  "Anel Vedador Rolamento",
+  "Correia de Borracha",
+  "Prisioneiro da roda",
+  "Sensor informação Combust.",
+  "Vedador tras. virabrequim",
+  "Oleo da Caixa",
+  "Semi-eixo",
+  "Junta Liquida",
+  "Kit Correia",
+  "Motor de Pistão",
+  "Bico injetor",
+  "Cabo Freio de Est. LD",
+  "Cabo Freio de Est. LE",
+  "Sensor de Temperatura LD",
+  "Sensor de Temperatura LE",
+  "Sensor de Velocidade",
+  "Caixa de Marchas"
 ];
+
 const KEY = "gerador_orcamentos_config_v1";
 let config = loadConfig();
 let selectedServices = [];
 let selectedParts = [];
 let pickerType = "service";
+let catalogFormType = "service";
 
 function money(v){return new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(v)||0)}
+function priceInputValue(v){return new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v)||0)}
+function parsePriceInput(value){
+  const raw=String(value??"").trim();
+  if(!raw)return NaN;
+  // Aceita tanto 1234,56 quanto 1.234,56 e também valores com ponto decimal.
+  const normalized=raw.includes(",")?raw.replace(/\./g,"").replace(",", "."):raw;
+  return Number(normalized);
+}
+function formatPriceField(input){
+  const digits=String(input.value).replace(/\D/g,"");
+  const amount=digits?Number(digits)/100:0;
+  input.value=priceInputValue(amount);
+}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
 function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function showTab(id,button){
-  document.querySelectorAll(".tab-content").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".tab-button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".main-tab-content").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("#mainTabs .tab-button").forEach(x=>x.classList.remove("active"));
   document.getElementById(id).classList.add("active");button.classList.add("active");
 }
+function showCadastroTab(id,button){
+  document.querySelectorAll(".subtab-content").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("#cadastroTabs .subtab-button").forEach(x=>x.classList.remove("active"));
+  document.getElementById("cadastro-"+id).classList.add("active");button.classList.add("active");
+}
 function loadConfig(){
-  try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.services)&&Array.isArray(x.parts))return x}catch(e){}
-  return {services:DEFAULT_SERVICES.map(x=>({name:x[0],price:x[1]})),parts:DEFAULT_PARTS.slice()};
+  const defaults={
+    services:DEFAULT_SERVICES.map(x=>({name:x[0],price:x[1]})),
+    parts:DEFAULT_PARTS.slice()
+  };
+  try{
+    const x=JSON.parse(localStorage.getItem(KEY));
+    if(x&&Array.isArray(x.services)&&Array.isArray(x.parts)){
+      const migrationKey=KEY+"_catalog_v2_migrated";
+      if(localStorage.getItem(migrationKey)!=="1"){
+        // Preserva o cadastro que já existe no navegador e acrescenta os itens novos.
+        const serviceKeys=new Set(x.services.map(s=>`${String(s.name).trim().toLocaleLowerCase("pt-BR")}|${Number(s.price)||0}`));
+        defaults.services.forEach(s=>{
+          const key=`${s.name.trim().toLocaleLowerCase("pt-BR")}|${Number(s.price)||0}`;
+          if(!serviceKeys.has(key)){x.services.push({...s});serviceKeys.add(key)}
+        });
+        const partKeys=new Set(x.parts.map(p=>String(p).trim().toLocaleLowerCase("pt-BR")));
+        defaults.parts.forEach(p=>{
+          const key=p.trim().toLocaleLowerCase("pt-BR");
+          if(!partKeys.has(key)){x.parts.push(p);partKeys.add(key)}
+        });
+        localStorage.setItem(KEY,JSON.stringify(x));
+        localStorage.setItem(migrationKey,"1");
+      }
+      return x;
+    }
+  }catch(e){}
+  try{localStorage.setItem(KEY+"_catalog_v2_migrated","1")}catch(e){}
+  return defaults;
 }
 function saveConfig(){localStorage.setItem(KEY,JSON.stringify(config))}
 function renderBudget(){
   const st=document.getElementById("selectedServices");
   st.innerHTML=selectedServices.length?selectedServices.map((s,i)=>`
     <tr><td><input class="item-name-input" aria-label="Nome do serviço" type="text" value="${esc(s.name)}" onchange="editSelectedService(${i},'name',this.value)"></td>
-    <td class="price"><input class="item-price-input" aria-label="Preço do serviço" type="number" min="0" step="0.01" value="${Number(s.price).toFixed(2)}" onchange="editSelectedService(${i},'price',this.value)"></td>
+    <td class="price"><input class="item-price-input" aria-label="Preço do serviço" type="text" inputmode="decimal" value="${priceInputValue(s.price)}" oninput="formatPriceField(this);editSelectedService(${i},'price',this.value)"></td>
     <td><div class="actions"><button class="secondary tiny" onclick="editServiceItem(${i})">Editar</button><button class="danger tiny" onclick="removeSelectedService(${i})">Excluir</button></div></td></tr>`).join(""):`<tr><td colspan="3" class="empty">Nenhum serviço adicionado. Clique em “Adicionar serviço”.</td></tr>`;
   const pt=document.getElementById("selectedParts");
   pt.innerHTML=selectedParts.length?selectedParts.map((p,i)=>`
-    <tr><td><input class="item-name-input" aria-label="Nome da peça" type="text" value="${esc(p.name)}" onchange="editSelectedPart(${i},'name',this.value)"></td>
-    <td class="price"><input class="item-price-input" aria-label="Preço da peça" type="number" min="0" step="0.01" value="${p.price===""?"":Number(p.price).toFixed(2)}" placeholder="0,00" onchange="editSelectedPart(${i},'price',this.value)"></td>
-    <td><div class="actions"><button class="secondary tiny" onclick="editPartItem(${i})">Editar</button><button class="danger tiny" onclick="removeSelectedPart(${i})">Excluir</button></div></td></tr>`).join(""):`<tr><td colspan="3" class="empty">Nenhuma peça adicionada. Clique em “Adicionar peça”.</td></tr>`;
+    <tr><td><input class="item-name-input" aria-label="Nome do produto" type="text" value="${esc(p.name)}" onchange="editSelectedPart(${i},'name',this.value)"></td>
+    <td class="price"><input class="item-price-input" aria-label="Preço do produto" type="text" inputmode="decimal" value="${p.price===""?"":priceInputValue(p.price)}" placeholder="0,00" oninput="formatPriceField(this);editSelectedPart(${i},'price',this.value)"></td>
+    <td><div class="actions"><button class="secondary tiny" onclick="editPartItem(${i})">Editar</button><button class="danger tiny" onclick="removeSelectedPart(${i})">Excluir</button></div></td></tr>`).join(""):`<tr><td colspan="3" class="empty">Nenhum produto adicionado. Clique em “Adicionar produto”.</td></tr>`;
   calculate();
 }
 function calculate(){
@@ -426,13 +695,13 @@ function calculate(){
   selectedServices.forEach(s=>lines.push(`${s.name}: ${money(s.price)}`));
   lines.push(`Serviços: ${money(serviceTotal)}`,"");
   selectedParts.forEach(p=>lines.push(`${p.name}: ${money(p.price)}`));
-  lines.push(`Peças: ${money(partTotal)}`,"",`TOTAL: ${money(serviceTotal+partTotal)}`);
+  lines.push(`Produtos: ${money(partTotal)}`,"",`TOTAL: ${money(serviceTotal+partTotal)}`);
   document.getElementById("output").value=lines.join("\n");
 }
 function openPicker(type){
   pickerType=type;
-  document.getElementById("pickerTitle").textContent=type==="service"?"Adicionar serviço":"Adicionar peça";
-  document.getElementById("pickerHint").textContent=type==="service"?"Selecione um serviço do cadastro. O preço poderá ser ajustado somente neste orçamento.":"Selecione uma peça do cadastro e informe o preço deste orçamento na tabela principal.";
+  document.getElementById("pickerTitle").textContent=type==="service"?"Adicionar serviço":"Adicionar produto";
+  document.getElementById("pickerHint").textContent=type==="service"?"Selecione um serviço do cadastro. O preço poderá ser ajustado somente neste orçamento. Se não encontrar, você poderá incluí-lo apenas neste orçamento.":"Selecione um produto do cadastro e informe o preço deste orçamento na tabela principal. Se não encontrar, você poderá incluí-lo apenas neste orçamento.";
   document.getElementById("catalogSearch").value="";
   document.getElementById("pickerBackdrop").classList.add("open");
   renderPicker();
@@ -445,13 +714,19 @@ function renderPicker(){
   const list=document.getElementById("pickerList");
   const catalog=pickerType==="service"?config.services:config.parts;
   const rows=catalog.map((item,index)=>({item,index,name:pickerType==="service"?item.name:item}))
-    .filter(x=>x.name.toLocaleLowerCase("pt-BR").includes(query));
-  if(!rows.length){list.innerHTML='<div class="empty">Nenhum item encontrado para essa pesquisa.</div>';return}
-  list.innerHTML=rows.map(({item,index,name})=>{
+    .filter(x=>x.name.toLocaleLowerCase("pt-BR").includes(query))
+    .sort((a,b)=>a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"}) || (pickerType==="service"?(Number(a.item.price)||0)-(Number(b.item.price)||0):0));
+  const exactMatch=query && catalog.some(item=>{
+    const name=pickerType==="service"?item.name:item;
+    return name.trim().toLocaleLowerCase("pt-BR")===query;
+  });
+  const catalogHtml=rows.map(({item,index,name})=>{
     const already=pickerType==="service"?selectedServices.some(x=>x.catalogIndex===index):selectedParts.some(x=>x.catalogIndex===index);
     const detail=pickerType==="service"?money(item.price):"Preço informado por orçamento";
     return `<div class="catalog-row"><div><div class="catalog-name">${esc(name)}</div><div class="catalog-meta">${esc(detail)}</div></div><button class="${already?'secondary':'primary'} tiny" ${already?'disabled':''} onclick="addFromCatalog(${index})">${already?'Adicionado':'Adicionar'}</button></div>`;
   }).join("");
+  const customHtml=query && !exactMatch ? `<div class="catalog-row" style="margin-top:12px;padding:14px;background:#f8fafc;border:1px dashed #cbd2d9;border-radius:9px"><div style="flex:1"><div class="catalog-name">Não encontrou “${esc(document.getElementById("catalogSearch").value.trim())}”?</div><div class="catalog-meta">Você pode incluir este item somente neste orçamento. Ele não será salvo no cadastro do sistema.</div></div><button class="primary tiny" onclick="addCustomFromSearch()">Adicionar só neste orçamento</button></div>` : "";
+  list.innerHTML=(rows.length?catalogHtml:'<div class="empty">Nenhum item encontrado no cadastro.</div>')+customHtml;
 }
 function addFromCatalog(index){
   if(pickerType==="service"){
@@ -463,14 +738,33 @@ function addFromCatalog(index){
   }
   renderBudget();renderPicker();
 }
+function addCustomFromSearch(){
+  const input=document.getElementById("catalogSearch");
+  const name=input.value.trim();
+  if(!name)return;
+  if(!confirm(`“${name}” será incluído somente neste orçamento e NÃO será salvo no cadastro do sistema. Deseja continuar?`))return;
+  if(pickerType==="service"){
+    const raw=prompt(`Informe o preço do serviço “${name}” (ex.: 150,00):`);
+    if(raw===null)return;
+    const price=parsePriceInput(raw);
+    if(!Number.isFinite(price)||price<0){alert("Informe um preço válido, igual ou maior que zero.");return}
+    selectedServices.push({id:makeId(),catalogIndex:null,custom:true,name,price});
+  }else{
+    selectedParts.push({id:makeId(),catalogIndex:null,custom:true,name,price:""});
+  }
+  renderBudget();
+  input.value="";
+  renderPicker();
+}
+
 function editSelectedService(i,key,value){
   if(key==="name")selectedServices[i].name=value;
-  else selectedServices[i].price=Math.max(0,Number(value)||0);
+  else selectedServices[i].price=Math.max(0,parsePriceInput(value)||0);
   calculate();
 }
 function editSelectedPart(i,key,value){
   if(key==="name")selectedParts[i].name=value;
-  else selectedParts[i].price=value===""?"":Math.max(0,Number(value)||0);
+  else selectedParts[i].price=value===""?"":Math.max(0,parsePriceInput(value)||0);
   calculate();
 }
 function editServiceItem(i){
@@ -483,8 +777,8 @@ function editServiceItem(i){
 }
 function editPartItem(i){
   const p=selectedParts[i];
-  const name=prompt("Nome da peça neste orçamento:",p.name);if(name===null)return;
-  const price=prompt("Preço da peça neste orçamento (ex.: 39,70):",p.price===""?"":String(p.price).replace(".",","));
+  const name=prompt("Nome do produto neste orçamento:",p.name);if(name===null)return;
+  const price=prompt("Preço do produto neste orçamento (ex.: 39,70):",p.price===""?"":String(p.price).replace(".",","));
   p.name=name.trim()||p.name;
   if(price!==null){const parsed=Number(price.trim().replace(/\./g,"").replace(",", "."));if(price.trim()==="")p.price="";else if(Number.isFinite(parsed)&&parsed>=0)p.price=parsed}
   renderBudget();
@@ -492,29 +786,76 @@ function editPartItem(i){
 function removeSelectedService(i){selectedServices.splice(i,1);renderBudget();if(document.getElementById("pickerBackdrop").classList.contains("open"))renderPicker()}
 function removeSelectedPart(i){selectedParts.splice(i,1);renderBudget();if(document.getElementById("pickerBackdrop").classList.contains("open"))renderPicker()}
 function renderAdmin(){
-  document.getElementById("adminServices").innerHTML=config.services.map((s,i)=>`<div class="admin-item"><input aria-label="Nome do serviço no cadastro" value="${esc(s.name)}" oninput="editService(${i},'name',this.value)"><input aria-label="Preço fixo do serviço" type="number" min="0" step="0.01" value="${Number(s.price).toFixed(2)}" oninput="editService(${i},'price',this.value)"><button class="danger" onclick="removeService(${i})">×</button></div>`).join("");
-  document.getElementById("adminParts").innerHTML=config.parts.map((p,i)=>`<div class="admin-item"><input aria-label="Nome da peça no cadastro" value="${esc(p)}" oninput="editPart(${i},this.value)"><span></span><button class="danger" onclick="removePart(${i})">×</button></div>`).join("");
+  const services=config.services.map((item,index)=>({item,index})).sort((a,b)=>a.item.name.localeCompare(b.item.name,"pt-BR",{sensitivity:"base"}) || (Number(a.item.price)||0)-(Number(b.item.price)||0));
+  const parts=config.parts.map((item,index)=>({item,index})).sort((a,b)=>a.item.localeCompare(b.item,"pt-BR",{sensitivity:"base"}));
+  document.getElementById("adminServices").innerHTML=services.map(({item:s,index:i})=>`<div class="admin-item"><input aria-label="Nome do serviço no cadastro" value="${esc(s.name)}" oninput="editService(${i},'name',this.value)"><input aria-label="Preço fixo do serviço" type="text" inputmode="decimal" value="${priceInputValue(s.price)}" oninput="formatPriceField(this);editService(${i},'price',this.value)"><button class="danger" aria-label="Remover serviço" onclick="removeService(${i})">×</button></div>`).join("");
+  document.getElementById("adminParts").innerHTML=parts.map(({item:p,index:i})=>`<div class="admin-item"><input aria-label="Nome do produto no cadastro" value="${esc(p)}" oninput="editPart(${i},this.value)"><span></span><button class="danger" aria-label="Remover produto" onclick="removePart(${i})">×</button></div>`).join("");
+}
+function sortAdminLists(){
+  const sortContainer=(id)=>{
+    const container=document.getElementById(id);
+    [...container.children].sort((a,b)=>a.querySelector("input").value.localeCompare(b.querySelector("input").value,"pt-BR",{sensitivity:"base"}))
+      .forEach(node=>container.appendChild(node));
+  };
+  sortContainer("adminServices");sortContainer("adminParts");
 }
 function editService(i,key,value){
-  const oldName=config.services[i].name;config.services[i][key]=key==="price"?(Number(value)||0):value;saveConfig();
-  if(key==="name")selectedServices.filter(x=>x.catalogIndex===i&&x.name===oldName).forEach(x=>x.name=value);
-  if(key==="price")selectedServices.filter(x=>x.catalogIndex===i).forEach(x=>x.price=Number(value)||0);
+  const oldName=config.services[i].name;config.services[i][key]=key==="price"?(parsePriceInput(value)||0):value;saveConfig();
+  if(key==="name"){
+    selectedServices.filter(x=>x.catalogIndex===i&&x.name===oldName).forEach(x=>x.name=value);
+    sortAdminLists();
+  }
+  if(key==="price")selectedServices.filter(x=>x.catalogIndex===i).forEach(x=>x.price=parsePriceInput(value)||0);
   renderBudget();if(document.getElementById("pickerBackdrop").classList.contains("open"))renderPicker();
 }
 function editPart(i,value){
   const oldName=config.parts[i];config.parts[i]=value;saveConfig();
   selectedParts.filter(x=>x.catalogIndex===i&&x.name===oldName).forEach(x=>x.name=value);
+  sortAdminLists();
   if(document.getElementById("pickerBackdrop").classList.contains("open"))renderPicker();
 }
-function addService(){config.services.push({name:"Novo serviço",price:0});saveConfig();renderAdmin()}
-function addPart(){config.parts.push("Nova peça");saveConfig();renderAdmin()}
+function parseCatalogPrice(value){
+  return parsePriceInput(value);
+}
+function openCatalogForm(type){
+  catalogFormType=type;
+  const isService=type==="service";
+  document.getElementById("catalogFormTitle").textContent=isService?"Cadastrar serviço":"Cadastrar produto";
+  document.getElementById("catalogNameLabel").textContent=isService?"Nome do serviço":"Nome do produto";
+  document.getElementById("catalogNameInput").placeholder=isService?"Ex.: Troca de óleo":"Ex.: Filtro de óleo";
+  document.getElementById("catalogPriceField").style.display=isService?"block":"none";
+  document.getElementById("catalogPriceInput").required=isService;
+  document.getElementById("catalogNameInput").value="";
+  document.getElementById("catalogPriceInput").value="";
+  document.getElementById("catalogFormBackdrop").classList.add("open");
+  setTimeout(()=>document.getElementById("catalogNameInput").focus(),30);
+}
+function closeCatalogForm(){document.getElementById("catalogFormBackdrop").classList.remove("open")}
+function catalogFormBackdropClose(e){if(e.target.id==="catalogFormBackdrop")closeCatalogForm()}
+function saveCatalogItem(event){
+  event.preventDefault();
+  const name=document.getElementById("catalogNameInput").value.trim();
+  if(!name){alert("Informe um nome para o cadastro.");document.getElementById("catalogNameInput").focus();return}
+  if(catalogFormType==="service"){
+    const price=parseCatalogPrice(document.getElementById("catalogPriceInput").value);
+    if(!Number.isFinite(price)||price<0){alert("Informe um preço válido, igual ou maior que zero.");document.getElementById("catalogPriceInput").focus();return}
+    config.services.push({name,price});
+  }else{
+    config.parts.push(name);
+  }
+  saveConfig();renderAdmin();
+  if(document.getElementById("pickerBackdrop").classList.contains("open"))renderPicker();
+  closeCatalogForm();
+}
+function addService(){openCatalogForm("service")}
+function addPart(){openCatalogForm("part")}
 function removeService(i){
   if(!confirm("Remover este serviço do cadastro?"))return;
   config.services.splice(i,1);selectedServices=selectedServices.filter(x=>x.catalogIndex!==i).map(x=>({...x,catalogIndex:x.catalogIndex>i?x.catalogIndex-1:x.catalogIndex}));
   saveConfig();renderAdmin();renderBudget();if(document.getElementById("pickerBackdrop").classList.contains("open"))renderPicker();
 }
 function removePart(i){
-  if(!confirm("Remover esta peça do cadastro?"))return;
+  if(!confirm("Remover este produto do cadastro?"))return;
   config.parts.splice(i,1);selectedParts=selectedParts.filter(x=>x.catalogIndex!==i).map(x=>({...x,catalogIndex:x.catalogIndex>i?x.catalogIndex-1:x.catalogIndex}));
   saveConfig();renderAdmin();renderBudget();if(document.getElementById("pickerBackdrop").classList.contains("open"))renderPicker();
 }
@@ -524,11 +865,25 @@ function resetBudget(){
   selectedServices=[];selectedParts=[];renderBudget();
 }
 function restoreDefaults(){
-  if(!confirm("Restaurar os serviços e peças originais? As alterações no cadastro serão perdidas."))return;
+  if(!confirm("Restaurar os serviços e produtos originais? As alterações no cadastro serão perdidas."))return;
   config={services:DEFAULT_SERVICES.map(x=>({name:x[0],price:x[1]})),parts:DEFAULT_PARTS.slice()};
   selectedServices=[];selectedParts=[];saveConfig();renderAdmin();renderBudget();
 }
+function validateVehicleData(){
+  const placa=document.getElementById("placa");
+  const km=document.getElementById("km");
+  if(!placa.value.trim()){
+    alert("Informe a placa do veículo antes de copiar o orçamento.");
+    placa.focus();return false;
+  }
+  if(!km.value.trim()){
+    alert("Informe a quilometragem atual antes de copiar o orçamento.");
+    km.focus();return false;
+  }
+  return true;
+}
 function copyOutput(){
+  if(!validateVehicleData())return;
   const text=document.getElementById("output").value;
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(showCopied).catch(()=>fallbackCopy(text));
@@ -541,7 +896,10 @@ function fallbackCopy(text){
 }
 function exportConfig(){
   const blob=new Blob([JSON.stringify(config,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="configuracao-orcamentos.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const now=new Date();
+  const date=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const time=`${String(now.getHours()).padStart(2,"0")}-${String(now.getMinutes()).padStart(2,"0")}`;
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`configuracao-orcamentos-${date}_${time}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function importConfig(event){
   const file=event.target.files[0];if(!file)return;
@@ -559,7 +917,7 @@ function importConfig(event){
 }
 document.getElementById("placa").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase();calculate()});
 document.getElementById("km").addEventListener("input",calculate);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closePicker()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePicker();closeCatalogForm()}});
 renderAdmin();renderBudget();
 </script>
 </body>
